@@ -1,0 +1,383 @@
+/* ==========================================================================
+   VARIÁVEIS DE CONFIGURAÇÃO (Fácil Customização)
+   ========================================================================== */
+:root {
+    /* Paleta de Cores Exigida */
+    --cor-azul-escuro: #0a192f;
+    --cor-azul-metalico: #172a45;
+    --cor-azul-celeste: #30b0e6;
+    --cor-verde-tech: #10b981;
+    --cor-amarelo-ouro: #f59e0b;
+    --cor-branco: #ffffff;
+    --cor-preto: #020617;
+    --cor-cinza-claro: #f8fafc;
+    
+    /* Configurações Globais Modificáveis */
+    --font-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-base-size: 16px;
+    --border-radius-padrao: 12px;
+    --transicao-suave: cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+    --sombra-premium: 0 10px 30px -15px rgba(2, 6, 23, 0.3);
+    
+    /* Espaçamentos usando clamp(min, ideal, max) para fluidez responsiva */
+    --padding-section: clamp(1.5rem, 5vw, 4rem);
+    --margin-elementos: 1.5rem;
+}
+
+/* Modificadores de Acessibilidade Controlados via JS */
+:root.fonte-grande {
+    --font-base-size: 20px;
+}
+:root.fonte-pequena {
+    --font-base-size: 14px;
+}
+
+/* Modo Claro/Escuro Dinâmico */
+body {
+    background-color: var(--cor-azul-escuro);
+    color: var(--cor-branco);
+    font-family: var(--font-principal);
+    font-size: var(--font-base-size);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    transition: background-color var(--transicao-suave), color var(--transicao-suave);
+    overflow-x: hidden;
+}
+
+body.light-mode {
+    background-color: var(--cor-cinza-claro);
+    color: var(--cor-preto);
+}
+
+/* ==========================================================================
+   CAIXA FLUTUANTE DE ACESSIBILIDADE
+   ========================================================================== */
+.acessibilidade-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    background: rgba(23, 42, 69, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--cor-azul-celeste);
+    padding: 8px;
+    border-radius: var(--border-radius-padrao);
+    display: flex;
+    gap: 8px;
+    box-shadow: var(--sombra-premium);
+}
+body.light-mode .acessibilidade-container {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--cor-verde-tech);
+}
+.acessibilidade-container button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--cor-branco);
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: var(--transicao-suave);
+}
+body.light-mode .acessibilidade-container button {
+    color: var(--cor-preto);
+    border-color: rgba(0,0,0,0.2);
+}
+.acessibilidade-container button:hover {
+    background: var(--cor-azul-celeste);
+    color: var(--cor-preto);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero {
+    background: linear-gradient(135deg, rgba(10,25,47,0.9) 0%, rgba(2,6,23,0.95) 100%);
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--padding-section);
+    border-bottom: 4px solid var(--cor-verde-tech);
+}
+.hero-content {
+    max-width: 800px;
+}
+.hero h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--cor-azul-celeste);
+    margin-bottom: var(--margin-elementos);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+body.light-mode .hero h1 {
+    color: var(--cor-azul-metalico);
+}
+.hero p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+.btn-primary {
+    background-color: var(--cor-verde-tech);
+    color: var(--cor-preto);
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: var(--border-radius-padrao);
+    display: inline-block;
+    transition: var(--transicao-suave);
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+}
+.btn-primary:hover {
+    transform: translateY(-3px);
+    background-color: var(--cor-amarelo-ouro);
+}
+
+/* ==========================================================================
+   LAYOUT RESPONSIVO (GRID INTERNÍVEL)
+   ========================================================================== */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--padding-section);
+}
+
+@media (min-width: 992px) {
+    .main-layout {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+/* ==========================================================================
+   SEÇÃO DE CONTEÚDO & IMAGENS
+   ========================================================================== */
+.content-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--margin-elementos);
+}
+blockquote {
+    border-left: 4px solid var(--cor-amarelo-ouro);
+    margin: var(--margin-elementos) 0;
+    padding: 10px 20px;
+    background: var(--cor-azul-metalico);
+    font-style: italic;
+    border-radius: 0 var(--border-radius-padrao) var(--border-radius-padrao) 0;
+}
+body.light-mode blockquote {
+    background: #e2e8f0;
+}
+
+/* Elementos de Imagem conforme modelo obrigatório */
+.imagem {
+    width: 100%;
+    margin: var(--margin-elementos) 0;
+    overflow: hidden;
+    border-radius: var(--border-radius-padrao);
+    box-shadow: var(--sombra-premium);
+    transition: var(--transicao-suave);
+    border: 2px solid rgba(48, 176, 230, 0.2);
+}
+.imagem img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: var(--transicao-suave);
+    filter: brightness(0.9);
+}
+.imagem:hover {
+    transform: scale(1.02);
+    border-color: var(--cor-verde-tech);
+}
+.imagem:hover img {
+    filter: brightness(1.1);
+}
+
+/* ==========================================================================
+   ACCORDION (JS EXPANSÍVEL)
+   ========================================================================== */
+.accordion {
+    margin-top: var(--margin-elementos);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.accordion-item {
+    background: var(--cor-azul-metalico);
+    border-radius: var(--border-radius-padrao);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+body.light-mode .accordion-item {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+.accordion-header {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--cor-branco);
+    padding: 18px;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transicao-suave);
+}
+body.light-mode .accordion-header {
+    color: var(--cor-preto);
+}
+.accordion-header:hover {
+    background: rgba(48, 176, 230, 0.1);
+}
+.accordion-header::after {
+    content: '➔';
+    transform: rotate(90deg);
+    transition: var(--transicao-suave);
+    color: var(--cor-azul-celeste);
+}
+.accordion-item.active .accordion-header::after {
+    transform: rotate(-90deg);
+}
+.accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    padding: 0 18px;
+}
+.accordion-item.active .accordion-body {
+    max-height: 1000px; /* valor alto para comportar imagens e texto */
+    padding: 10px 18px 18px 18px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ==========================================================================
+   FORMULÁRIO DE INSCRIÇÃO (BARRA LATERAL DIREITA)
+   ========================================================================== */
+.sidebar-section {
+    position: relative;
+}
+.form-card {
+    background: linear-gradient(180deg, var(--cor-azul-metalico) 0%, rgba(23,42,69,0.7) 100%);
+    padding: 30px;
+    border-radius: var(--border-radius-padrao);
+    border-top: 4px solid var(--cor-amarelo-ouro);
+    box-shadow: var(--sombra-premium);
+    position: sticky;
+    top: 100px;
+}
+body.light-mode .form-card {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+.form-card h3 {
+    color: var(--cor-amarelo-ouro);
+    margin-top: 0;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(2,6,23,0.5);
+    color: var(--cor-branco);
+    box-sizing: border-box;
+}
+body.light-mode .form-group input {
+    background: #f1f5f9;
+    color: var(--cor-preto);
+    border-color: #cbd5e1;
+}
+.btn-submit {
+    width: 100%;
+    background: var(--cor-amarelo-ouro);
+    color: var(--cor-preto);
+    border: none;
+    padding: 12px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transicao-suave);
+}
+.btn-submit:hover {
+    background: var(--cor-verde-tech);
+}
+
+/* ==========================================================================
+   ÁREA DE COMENTÁRIOS
+   ========================================================================== */
+.comments-section {
+    background: rgba(23, 42, 69, 0.4);
+    padding: 20px;
+    border-radius: var(--border-radius-padrao);
+    margin-top: var(--margin-elementos);
+}
+.comments-section textarea {
+    width: 100%;
+    height: 80px;
+    background: rgba(2,6,23,0.5);
+    color: var(--cor-branco);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 10px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+body.light-mode .comments-section textarea {
+    background: #ffffff;
+    color: var(--cor-preto);
+    border-color: #cbd5e1;
+}
+.btn-secondary {
+    background: var(--cor-azul-celeste);
+    color: var(--cor-preto);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: bold;
+}
+.comment-item {
+    background: rgba(2,6,23,0.3);
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 10px;
+    border-left: 3px solid var(--cor-verde-tech);
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+.main-footer {
+    background-color: var(--cor-preto);
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+.references a {
+    color: var(--cor-azul-celeste);
+    text-decoration: none;
+}
+.references a:hover {
+    text-decoration: underline;
+}
